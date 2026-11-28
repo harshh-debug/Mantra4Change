@@ -24,9 +24,9 @@ For a Next.js deployment, use Node.js 24, `npm ci` for installation, and `npm ru
 
 ## Reviewer walkthrough
 
-1. Open Program Review in September 2025. Select District T, District T - Block 008, Grade 6, and Math, then apply the filters. The scope shows 30 eligible schools, 16 participating, 15 with evidence, 2,087 enrolled, and 1,123 session attendance. Evidence submission is up 6.67 percentage points from August.
-2. Review Priority follow-ups, then open the block comparison and inspect the lowest indicator, numerator, denominator, risk band, and threshold. Read the monthly review summary under the same scope.
-3. Open Grant Reporting and select Learning Support Grant AA for September. Confirm 618 of 661 participating schools, 521 of 661 with evidence, 341 of 425 synthetic units used, and two indexed evidence items. Open an image from Supporting evidence. Generate the report from the applied selection, follow its numbered citations to the matching facts and evidence, and expand Source details for dataset rows. Copy the report with its citations and public image links.
+1. Open Program Review in September 2025. Select District T, District T - Block 008, Grade 6, and Math, then apply the filters. Open Metric details for 30 eligible schools, 16 participating, 15 with evidence, 2,087 enrolled, and 1,123 session attendance. Recent trend shows evidence submission up 6.67 percentage points from August.
+2. Review Priority follow-ups, then switch to Compare Geographies and open the driving metric for the block. Inspect the numerator, denominator, risk band, and threshold. Return to Overview for the monthly review summary under the same filters.
+3. Open Grant Reporting and select Learning Support Grant AA for September. Confirm 618 of 661 participating schools, 521 of 661 with evidence, 341 of 425 synthetic units used, and two indexed evidence items. Open an image from Supporting evidence. Generate the report from the applied selection, follow a descriptive citation to its entry in Sources and calculations, and open the budget and milestone details there. Copy the report with its citations and public image links.
 4. Select August AA to inspect the finance reconciliation. Select July AA and generate a report with no indexed evidence.
 
 ## Architecture and data

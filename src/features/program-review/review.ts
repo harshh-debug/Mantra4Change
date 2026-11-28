@@ -94,6 +94,7 @@ export function buildReview(seed: Pick<Seed, "schools" | "months">, filters: Fil
   const changes = {
     participation: change(current.participation.rate, previous?.participation.rate),
     evidence: change(current.evidence.rate, previous?.evidence.rate),
+    attendance: change(current.attendance.rate, previous?.attendance.rate),
   };
   const districts = geographies(currentRows, filters, "district");
   const blocks = geographies(currentRows, filters, "block");
@@ -103,5 +104,11 @@ export function buildReview(seed: Pick<Seed, "schools" | "months">, filters: Fil
   ].map((item) => ({ name: item.name, driver: driver(item.result) }))
     .filter((item) => item.driver && item.driver.band !== "On Track")
     .sort((a, b) => a.driver!.measure.rate! - b.driver!.measure.rate! || a.name.localeCompare(b.name));
-  return { current, previous, previousMonth, changes, districts, blocks, breakdowns };
+  const trend = seed.months.filter((month) => month < filters.month).map((month) => ({
+    month,
+    metrics: month === previousMonth && previous
+      ? previous
+      : summarizeProgram(scoped(seed.schools, filters, month), filters),
+  }));
+  return { current, previous, previousMonth, changes, districts, blocks, breakdowns, trend };
 }

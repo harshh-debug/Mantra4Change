@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { citation, citationText, draftAsText } from "./draft";
-import type { Draft } from "./draft";
+import type { Draft, Reference } from "./draft";
 
 type Selection = {
   grantId: string;
@@ -11,12 +12,17 @@ type Selection = {
   months: { value: string; label: string }[];
 };
 
-export function Report({ draft, grantId, month, grants, months }: Selection & { draft?: Draft }) {
+export function Report({ draft, grantId, month, grants, months, overview, sourcePanels }: Selection & {
+  draft?: Draft;
+  overview?: ReactNode;
+  sourcePanels?: Record<string, ReactNode>;
+}) {
   const [pending, setPending] = useState(false);
   const [generated, setGenerated] = useState(false);
   const [copyStatus, setCopyStatus] = useState("");
   const [showManualCopy, setShowManualCopy] = useState(false);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const sourcesRef = useRef<HTMLDetailsElement>(null);
   const version = useRef(0);
 
   useEffect(() => {
@@ -46,6 +52,13 @@ export function Report({ draft, grantId, month, grants, months }: Selection & { 
     }
   }
 
+  function focusSource(reference: Reference) {
+    const sources = sourcesRef.current;
+    if (!sources) return;
+    sources.open = true;
+    sources.querySelector<HTMLElement>(`#${CSS.escape(entryId(reference))}`)?.focus();
+  }
+
   const references = new Map(draft?.references.map((reference) => [reference.id, reference]));
 
   return <>
@@ -65,6 +78,7 @@ export function Report({ draft, grantId, month, grants, months }: Selection & { 
         {pending && <p className="selection-status" role="status">Apply the selection to generate its report.</p>}
       </div>}
     </section>
+    {!generated && overview}
     {generated && draft && <section className="report-section" aria-labelledby="report-preview">
       <div className="section-title">
         <div><h2 id="report-preview" tabIndex={-1} ref={titleRef}>Report preview</h2><p>{draft.title} · Synthetic assessment data</p></div>
@@ -77,16 +91,34 @@ export function Report({ draft, grantId, month, grants, months }: Selection & { 
           {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <p className="citation-links">{section.references.map((id) => {
             const reference = references.get(id)!;
-            return <a className="citation" href={`#${reference.target}`} aria-label={citationText(reference)} key={id}>{citation(reference)}</a>;
+            return <a className="citation" href={`#${entryId(reference)}`} key={id}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+                event.preventDefault();
+                focusSource(reference);
+              }}>{citation(reference)} {reference.label}</a>;
           })}</p>
         </section>)}
-        <h3>References</h3>
-        <ul className="source-list">{draft.references.map((reference) =>
-          <li key={reference.id}><a href={`#${reference.target}`}>{citationText(reference)}</a></li>)}</ul>
-        <a className="text-action" href="#source-details">View source details</a>
         <p className="copy-status" role="status">{copyStatus}</p>
         {showManualCopy && <label>Report text<textarea className="manual-copy" readOnly value={draftAsText(draft)} onFocus={(event) => event.currentTarget.select()} /></label>}
       </div>
     </section>}
+    {draft && <details className="source-details" id="sources-and-calculations" ref={sourcesRef}>
+      <summary>Sources and calculations</summary>
+      <ol className="source-entries">
+        {draft.references.map((reference) => <li className="source-entry" id={entryId(reference)} tabIndex={-1} key={reference.id}>
+          <h3>{citationText(reference)}</h3>
+          {reference.context.map((line) => <p key={line}>{line}</p>)}
+          {sourcePanels?.[reference.id]}
+          {reference.gallery && <a className="text-action" href={`#${reference.gallery}`}>
+            {reference.image ? "Go to evidence item" : "Go to evidence section"}
+          </a>}
+        </li>)}
+      </ol>
+    </details>}
   </>;
+}
+
+function entryId(reference: Reference) {
+  return `source-${reference.id}`;
 }
