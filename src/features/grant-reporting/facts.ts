@@ -41,11 +41,8 @@ export function assembleGrantFacts(seed: Seed, performance: GrantPerformance) {
     { label: "Attendance", measure: selection.outcomes.attendance },
   ].filter((item) => item.measure.rate !== null).sort((a, b) => a.measure.rate! - b.measure.rate!);
   const lowest = indicators[0];
-  const sourceRows = seed.schools.filter((row) => row.reportingMonth === performance.reportingMonth &&
-    performance.coveredDistricts.includes(row.district));
   return {
-    performance, ...selection, finance, monthlyRollup, lineDiscrepancies,
+    performance, ...selection, finance, historicalLines, monthlyRollup, lineDiscrepancies,
     risk: lowest ? { ...lowest, band: classifyRisk(lowest.measure.rate)! } : null,
-    schoolSources: [...new Set(sourceRows.map((row) => row.source.file))],
   };
 }

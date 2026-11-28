@@ -1,35 +1,96 @@
+import { dateLabel, monthLabel, number, percent } from "../../lib/format.ts";
 import type { GrantFacts } from "./facts.ts";
 
-export type DraftSection = { heading: string; text: string; references: string[] };
-export type Draft = { sections: DraftSection[]; references: { id: string; label: string; source: string }[] };
+type DraftSection = { heading: string; paragraphs: string[]; references: string[] };
+export type Reference = {
+  id: string;
+  number: number;
+  label: string;
+  detail: string;
+  target: string;
+  image?: string;
+};
+export type Draft = { title: string; scope: string; sections: DraftSection[]; references: Reference[] };
 
-const number = (value: number) => value.toLocaleString("en-IN");
-const percent = (value: number | null) => value === null ? "No data" : `${(value * 100).toFixed(2)}%`;
+const publicDemo = "https://mantra4change-pbl-mu.vercel.app";
+
+export function citation(reference: Reference) {
+  return `[${reference.number}]`;
+}
+
+export function citationText(reference: Reference) {
+  return `${citation(reference)} ${reference.label} · ${reference.detail}`;
+}
+
+export function financeNotes(facts: GrantFacts) {
+  const rollupDifferences = facts.lineDiscrepancies.filter((item) => item.cumulativeDiffers).length;
+  const rateDifferences = facts.lineDiscrepancies.filter((item) => item.rateDiffers).length;
+  const notes = [];
+  if (rollupDifferences) {
+    notes.push(`The stored snapshot totals ${number(facts.finance.utilization.numerator)} units. Monthly entries through ${monthLabel(facts.performance.reportingMonth)} sum to ${number(facts.monthlyRollup)} units. ${rollupDifferences === 1 ? "One budget line differs" : `${rollupDifferences} budget lines differ`}.`);
+  }
+  if (rateDifferences) {
+    notes.push(`${rateDifferences === 1 ? "One supplied line rate differs" : `${rateDifferences} supplied line rates differ`} from the rates calculated from stored units.`);
+  }
+  return notes;
+}
 
 export function createDraft(facts: GrantFacts): Draft {
-  const { performance: p, outcomes: o, finance, risk, evidence } = facts;
-  const schoolSource = `${facts.schoolSources.join(", ")}; ${p.reportingMonth}, covered districts ${p.coveredDistricts.join(", ")}; performance cross-check ${p.source.file}, row ${p.source.row}`;
-  const references = [
-    { id: "scope", label: "Grant and reporting scope", source: `${p.source.file}, row ${p.source.row}` },
-    { id: "outcomes", label: "School outcomes and attendance", source: schoolSource },
-    { id: "finance", label: "Finance snapshot and utilization", source: facts.financeLines.map((line) => `${line.source.file}, row ${line.source.row}`).join("; ") },
-    { id: "status", label: "Report status and milestones", source: `${p.source.file}, row ${p.source.row}` },
-    ...(!evidence.length ? [{ id: "evidence-index", label: "Evidence index for selected grant and month", source: `docs/03_Grant_Reporting_Evidence/csv/03_Evidence_and_Media_Index.csv; grant ${p.grantId}, month ${p.reportingMonth}` }] : []),
-    ...evidence.map((asset) => ({ id: asset.recordId, label: `${asset.title} (synthetic)`, source: `${asset.source.file}, row ${asset.source.row}; ${asset.relativePath}; ${asset.usageNote}` })),
+  const { performance, outcomes, finance, risk, evidence } = facts;
+  const month = monthLabel(performance.reportingMonth);
+  const references: Omit<Reference, "number">[] = [
+    { id: "outcomes", label: "School PBL responses", detail: `${month} · ${number(outcomes.totalSchools)} schools in the covered districts`, target: "fact-outcomes" },
+    { id: "finance", label: "Grant finance snapshot", detail: `${month} · ${facts.financeLines.length} budget lines`, target: "fact-finance" },
+    { id: "status", label: "Grant performance and milestones", detail: `${month} · row ${performance.source.row}`, target: "fact-status" },
+    ...evidence.map((asset) => ({
+      id: asset.recordId, label: asset.title,
+      detail: `${month} · Synthetic · ${asset.recordId}`,
+      target: `evidence-${asset.recordId}`, image: asset.publicUrl,
+    })),
   ];
-  const sections: DraftSection[] = [
-    { heading: "Scope", text: `${p.grantName} (${p.donor}) reports for ${p.reportingMonth}, covering ${p.coveredDistricts.join(", ")}.`, references: ["scope"] },
-    { heading: "Program outcomes", text: `${number(o.participation.numerator)} of ${number(o.totalSchools)} schools reported conducting PBL (${percent(o.participation.rate)}); ${number(o.evidence.numerator)} of ${number(o.totalSchools)} schools submitted evidence (${percent(o.evidence.rate)}). PBL session attendance was ${number(o.attendance.numerator)} across ${number(o.attendance.denominator)} available subject slots (${percent(o.attendance.rate)}), with ${number(o.enrollment)} students enrolled in the covered schools.`, references: ["outcomes"] },
-    { heading: "Finance", text: `Stored cumulative utilization was ${number(finance.utilization.numerator)} of ${number(finance.utilization.denominator)} approved synthetic units (${percent(finance.utilization.rate)}).`, references: ["finance"] },
-    { heading: "Status and risk", text: `Report status: ${p.reportStatus}; due ${p.reportDueDate}. Milestones: ${p.milestoneSummary}. ${risk ? `Computed overall risk is ${risk.band}, driven by ${risk.label.toLowerCase()} at ${percent(risk.measure.rate)}. The source risk label is ${p.riskStatus}.` : "Computed risk is unavailable."}`, references: ["status", "outcomes"] },
-    { heading: "Evidence", text: evidence.length ? `Supporting synthetic material: ${evidence.map((asset) => asset.title).join("; ")}. These items are supporting material and do not establish aggregate outcomes.` : "No indexed evidence is available for this grant and month.", references: evidence.length ? evidence.map((asset) => asset.recordId) : ["evidence-index"] },
-  ];
-  return { sections, references };
+  if (!evidence.length) {
+    references.push({ id: "evidence-index", label: "Evidence and media index", detail: `${month} · no matching records`, target: "evidence-index" });
+  }
+  const utilization = finance.utilization;
+  const riskText = risk
+    ? `Computed overall risk is ${risk.band}, driven by ${risk.label.toLowerCase()} (${percent(risk.measure.rate)}).`
+    : "Computed overall risk is unavailable.";
+  return {
+    title: `${performance.grantName} · ${month}`,
+    scope: `${performance.donor} · ${performance.coveredDistricts.join(", ")}`,
+    sections: [
+      { heading: "Program outcomes", paragraphs: [
+        `${number(outcomes.participation.numerator)} of ${number(outcomes.totalSchools)} schools conducted PBL (${percent(outcomes.participation.rate)}). ${number(outcomes.evidence.numerator)} of ${number(outcomes.totalSchools)} submitted school-level evidence (${percent(outcomes.evidence.rate)}).`,
+        `PBL session attendance was ${number(outcomes.attendance.numerator)} of ${number(outcomes.attendance.denominator)} subject slots (${percent(outcomes.attendance.rate)}), across ${number(outcomes.enrollment)} enrolled students.`,
+      ], references: ["outcomes"] },
+      { heading: "Finance", paragraphs: [
+        `Stored cumulative utilization was ${number(utilization.numerator)} of ${number(utilization.denominator)} approved synthetic units (${percent(utilization.rate)}).`,
+        ...financeNotes(facts),
+      ], references: ["finance"] },
+      { heading: "Milestones and risk", paragraphs: [
+        `Report status: ${performance.reportStatus}. Due ${dateLabel(performance.reportDueDate)}.`,
+        ...performance.milestoneSummary.split(" | "),
+        riskText,
+        `Source risk label: ${performance.riskStatus}.`,
+      ], references: ["status", "outcomes"] },
+      { heading: "Supporting evidence", paragraphs: [
+        evidence.length
+          ? `${evidence.length === 1 ? "One synthetic item is" : `${evidence.length} synthetic items are`} indexed for this period. These items illustrate PBL activities or reporting material. The outcome figures come from school responses.`
+          : "No indexed evidence is available for this grant and month.",
+      ], references: evidence.length ? evidence.map((asset) => asset.recordId) : ["evidence-index"] },
+    ],
+    references: references.map((reference, index) => ({ ...reference, number: index + 1 })),
+  };
 }
 
 export function draftAsText(draft: Draft) {
   return [
-    ...draft.sections.map((section) => `${section.heading}\n${section.text}${section.references.length ? ` ${section.references.map((id) => `[${id}]`).join(" ")}` : ""}`),
-    `Sources\n${draft.references.map((reference) => `[${reference.id}] ${reference.label}: ${reference.source}`).join("\n")}`,
+    `${draft.title}\n${draft.scope}\nSynthetic assessment data`,
+    ...draft.sections.map((section) => {
+      const markers = section.references.map((id) => citation(draft.references.find((reference) => reference.id === id)!));
+      return `${section.heading}\n${section.paragraphs.join("\n")} ${markers.join(" ")}`;
+    }),
+    `References\n${draft.references.map((reference) =>
+      `${citationText(reference)}${reference.image ? `\n${new URL(reference.image, publicDemo)}` : ""}`).join("\n")}`,
   ].join("\n\n");
 }

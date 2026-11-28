@@ -9,10 +9,12 @@ export function selectGrantMonth(
   const matchesReport = (row: { grantId: string; reportingMonth: string }) =>
     row.grantId === grantId && row.reportingMonth === reportingMonth;
   const districts = new Set(coveredDistricts);
+  const schoolRows = seed.schools.filter(
+    (school) => school.reportingMonth === reportingMonth && districts.has(school.district),
+  );
   return {
-    outcomes: summarizeProgram(seed.schools.filter(
-      (school) => school.reportingMonth === reportingMonth && districts.has(school.district),
-    )),
+    schoolRows,
+    outcomes: summarizeProgram(schoolRows),
     financeLines: seed.financeLines.filter(matchesReport),
     evidence: seed.evidence.filter(matchesReport),
   };

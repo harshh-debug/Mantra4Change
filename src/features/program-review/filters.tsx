@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { monthLabel } from "../../lib/format";
 import type { Filters } from "./review";
 
 type Props = {
@@ -17,7 +18,7 @@ export function FilterForm({ filters, months, districts, blocks }: Props) {
   return (
     <form action="/" className="filter-grid">
       <label>Month<select name="month" defaultValue={filters.month}>{months.map((month) =>
-        <option key={month} value={month}>{new Date(`${month}-01T00:00:00Z`).toLocaleDateString("en", { month: "long", year: "numeric", timeZone: "UTC" })}</option>)}</select></label>
+        <option key={month} value={month}>{monthLabel(month)}</option>)}</select></label>
       <label>District<select name="district" value={district} onChange={(event) => { setDistrict(event.target.value); setBlock(""); }}>
         <option value="">All districts</option>{districts.map((item) => <option key={item} value={item}>{item}</option>)}
       </select></label>
