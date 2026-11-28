@@ -1,0 +1,992 @@
+{
+  "monthly": [
+    {
+      "reportingMonth": "2025-07",
+      "districts": 38,
+      "blocks": 395,
+      "totalSchools": 2300,
+      "enrollment": 402142,
+      "participation": {
+        "numerator": 1687,
+        "denominator": 2300,
+        "rate": 0.7334782608695652
+      },
+      "evidence": {
+        "numerator": 1074,
+        "denominator": 2300,
+        "rate": 0.46695652173913044
+      },
+      "attendance": {
+        "numerator": 349528,
+        "denominator": 804284,
+        "rate": 0.4345828090574971
+      },
+      "attendanceOutsideReportedTags": 3000
+    },
+    {
+      "reportingMonth": "2025-08",
+      "districts": 38,
+      "blocks": 395,
+      "totalSchools": 2300,
+      "enrollment": 402142,
+      "participation": {
+        "numerator": 1899,
+        "denominator": 2300,
+        "rate": 0.8256521739130435
+      },
+      "evidence": {
+        "numerator": 1395,
+        "denominator": 2300,
+        "rate": 0.6065217391304348
+      },
+      "attendance": {
+        "numerator": 418667,
+        "denominator": 804284,
+        "rate": 0.5205462249653108
+      },
+      "attendanceOutsideReportedTags": 3366
+    },
+    {
+      "reportingMonth": "2025-09",
+      "districts": 38,
+      "blocks": 395,
+      "totalSchools": 2300,
+      "enrollment": 402142,
+      "participation": {
+        "numerator": 2119,
+        "denominator": 2300,
+        "rate": 0.921304347826087
+      },
+      "evidence": {
+        "numerator": 1734,
+        "denominator": 2300,
+        "rate": 0.7539130434782608
+      },
+      "attendance": {
+        "numerator": 487336,
+        "denominator": 804284,
+        "rate": 0.6059252701781958
+      },
+      "attendanceOutsideReportedTags": 3688
+    }
+  ],
+  "grants": [
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-07",
+      "coveredDistricts": [
+        "District T",
+        "District G",
+        "District AK",
+        "District S"
+      ],
+      "totalSchools": 661,
+      "enrollment": 115517,
+      "participation": {
+        "numerator": 515,
+        "denominator": 661,
+        "rate": 0.7791225416036308
+      },
+      "evidence": {
+        "numerator": 341,
+        "denominator": 661,
+        "rate": 0.5158850226928896
+      },
+      "attendance": {
+        "numerator": 103997,
+        "denominator": 231034,
+        "rate": 0.45013720924192974
+      },
+      "financeLineCount": 5,
+      "finance": {
+        "monthly": 130,
+        "utilization": {
+          "numerator": 130,
+          "denominator": 425,
+          "rate": 0.3058823529411765
+        }
+      },
+      "evidenceIds": [],
+      "computedRisk": "At Risk",
+      "suppliedRisk": "At Risk",
+      "sourceNarrativeConflict": false
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-08",
+      "coveredDistricts": [
+        "District T",
+        "District G",
+        "District AK",
+        "District S"
+      ],
+      "totalSchools": 661,
+      "enrollment": 115517,
+      "participation": {
+        "numerator": 557,
+        "denominator": 661,
+        "rate": 0.8426626323751891
+      },
+      "evidence": {
+        "numerator": 422,
+        "denominator": 661,
+        "rate": 0.6384266263237519
+      },
+      "attendance": {
+        "numerator": 121497,
+        "denominator": 231034,
+        "rate": 0.5258836361747622
+      },
+      "financeLineCount": 5,
+      "finance": {
+        "monthly": 114,
+        "utilization": {
+          "numerator": 245,
+          "denominator": 425,
+          "rate": 0.5764705882352941
+        }
+      },
+      "evidenceIds": [
+        "MEDIA_AA_01"
+      ],
+      "computedRisk": "At Risk",
+      "suppliedRisk": "At Risk",
+      "sourceNarrativeConflict": false
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-09",
+      "coveredDistricts": [
+        "District T",
+        "District G",
+        "District AK",
+        "District S"
+      ],
+      "totalSchools": 661,
+      "enrollment": 115517,
+      "participation": {
+        "numerator": 618,
+        "denominator": 661,
+        "rate": 0.9349470499243571
+      },
+      "evidence": {
+        "numerator": 521,
+        "denominator": 661,
+        "rate": 0.7881996974281392
+      },
+      "attendance": {
+        "numerator": 137517,
+        "denominator": 231034,
+        "rate": 0.5952240795727036
+      },
+      "financeLineCount": 5,
+      "finance": {
+        "monthly": 96,
+        "utilization": {
+          "numerator": 341,
+          "denominator": 425,
+          "rate": 0.8023529411764706
+        }
+      },
+      "evidenceIds": [
+        "NEWS_AA_01",
+        "RECOG_AA_01"
+      ],
+      "computedRisk": "At Risk",
+      "suppliedRisk": "At Risk",
+      "sourceNarrativeConflict": false
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-07",
+      "coveredDistricts": [
+        "District K",
+        "District AB",
+        "District O",
+        "District L"
+      ],
+      "totalSchools": 479,
+      "enrollment": 67719,
+      "participation": {
+        "numerator": 354,
+        "denominator": 479,
+        "rate": 0.7390396659707724
+      },
+      "evidence": {
+        "numerator": 243,
+        "denominator": 479,
+        "rate": 0.5073068893528184
+      },
+      "attendance": {
+        "numerator": 63488,
+        "denominator": 135438,
+        "rate": 0.46876061371254746
+      },
+      "financeLineCount": 5,
+      "finance": {
+        "monthly": 115,
+        "utilization": {
+          "numerator": 115,
+          "denominator": 359,
+          "rate": 0.3203342618384401
+        }
+      },
+      "evidenceIds": [],
+      "computedRisk": "At Risk",
+      "suppliedRisk": "At Risk",
+      "sourceNarrativeConflict": false
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-08",
+      "coveredDistricts": [
+        "District K",
+        "District AB",
+        "District O",
+        "District L"
+      ],
+      "totalSchools": 479,
+      "enrollment": 67719,
+      "participation": {
+        "numerator": 405,
+        "denominator": 479,
+        "rate": 0.8455114822546973
+      },
+      "evidence": {
+        "numerator": 307,
+        "denominator": 479,
+        "rate": 0.6409185803757829
+      },
+      "attendance": {
+        "numerator": 78194,
+        "denominator": 135438,
+        "rate": 0.5773416618674228
+      },
+      "financeLineCount": 5,
+      "finance": {
+        "monthly": 98,
+        "utilization": {
+          "numerator": 212,
+          "denominator": 359,
+          "rate": 0.5905292479108635
+        }
+      },
+      "evidenceIds": [
+        "MEDIA_BB_01"
+      ],
+      "computedRisk": "At Risk",
+      "suppliedRisk": "At Risk",
+      "sourceNarrativeConflict": false
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-09",
+      "coveredDistricts": [
+        "District K",
+        "District AB",
+        "District O",
+        "District L"
+      ],
+      "totalSchools": 479,
+      "enrollment": 67719,
+      "participation": {
+        "numerator": 439,
+        "denominator": 479,
+        "rate": 0.9164926931106472
+      },
+      "evidence": {
+        "numerator": 361,
+        "denominator": 479,
+        "rate": 0.7536534446764092
+      },
+      "attendance": {
+        "numerator": 89171,
+        "denominator": 135438,
+        "rate": 0.6583898167427162
+      },
+      "financeLineCount": 5,
+      "finance": {
+        "monthly": 78,
+        "utilization": {
+          "numerator": 291,
+          "denominator": 359,
+          "rate": 0.8105849582172702
+        }
+      },
+      "evidenceIds": [
+        "NEWS_BB_01",
+        "RECOG_BB_01"
+      ],
+      "computedRisk": "Behind",
+      "suppliedRisk": "Behind",
+      "sourceNarrativeConflict": true
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-07",
+      "coveredDistricts": [
+        "District J",
+        "District E",
+        "District I",
+        "District F"
+      ],
+      "totalSchools": 477,
+      "enrollment": 100478,
+      "participation": {
+        "numerator": 349,
+        "denominator": 477,
+        "rate": 0.7316561844863732
+      },
+      "evidence": {
+        "numerator": 236,
+        "denominator": 477,
+        "rate": 0.4947589098532495
+      },
+      "attendance": {
+        "numerator": 89479,
+        "denominator": 200956,
+        "rate": 0.44526662552996676
+      },
+      "financeLineCount": 5,
+      "finance": {
+        "monthly": 98,
+        "utilization": {
+          "numerator": 98,
+          "denominator": 316,
+          "rate": 0.310126582278481
+        }
+      },
+      "evidenceIds": [],
+      "computedRisk": "At Risk",
+      "suppliedRisk": "At Risk",
+      "sourceNarrativeConflict": false
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-08",
+      "coveredDistricts": [
+        "District J",
+        "District E",
+        "District I",
+        "District F"
+      ],
+      "totalSchools": 477,
+      "enrollment": 100478,
+      "participation": {
+        "numerator": 388,
+        "denominator": 477,
+        "rate": 0.8134171907756813
+      },
+      "evidence": {
+        "numerator": 290,
+        "denominator": 477,
+        "rate": 0.6079664570230608
+      },
+      "attendance": {
+        "numerator": 105100,
+        "denominator": 200956,
+        "rate": 0.5230000597145644
+      },
+      "financeLineCount": 5,
+      "finance": {
+        "monthly": 85,
+        "utilization": {
+          "numerator": 182,
+          "denominator": 316,
+          "rate": 0.5759493670886076
+        }
+      },
+      "evidenceIds": [],
+      "computedRisk": "At Risk",
+      "suppliedRisk": "At Risk",
+      "sourceNarrativeConflict": false
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-09",
+      "coveredDistricts": [
+        "District J",
+        "District E",
+        "District I",
+        "District F"
+      ],
+      "totalSchools": 477,
+      "enrollment": 100478,
+      "participation": {
+        "numerator": 450,
+        "denominator": 477,
+        "rate": 0.9433962264150944
+      },
+      "evidence": {
+        "numerator": 375,
+        "denominator": 477,
+        "rate": 0.7861635220125787
+      },
+      "attendance": {
+        "numerator": 127725,
+        "denominator": 200956,
+        "rate": 0.6355868946436036
+      },
+      "financeLineCount": 5,
+      "finance": {
+        "monthly": 68,
+        "utilization": {
+          "numerator": 251,
+          "denominator": 316,
+          "rate": 0.7943037974683544
+        }
+      },
+      "evidenceIds": [
+        "MEDIA_CC_01",
+        "NEWS_CC_01",
+        "RECOG_CC_01"
+      ],
+      "computedRisk": "Behind",
+      "suppliedRisk": "Behind",
+      "sourceNarrativeConflict": true
+    }
+  ],
+  "financeRateDiscrepancies": [
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-07",
+      "budgetLine": "Facilitator orientation",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 2
+      },
+      "suppliedRate": 0.3085,
+      "calculatedRate": 0.3088235294117647
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-07",
+      "budgetLine": "Learning material kits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 3
+      },
+      "suppliedRate": 0.3074,
+      "calculatedRate": 0.30392156862745096
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-07",
+      "budgetLine": "Field mentoring visits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 4
+      },
+      "suppliedRate": 0.3029,
+      "calculatedRate": 0.3026315789473684
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-07",
+      "budgetLine": "Monitoring and reporting",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 5
+      },
+      "suppliedRate": 0.3253,
+      "calculatedRate": 0.31666666666666665
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-07",
+      "budgetLine": "Program coordination",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 6
+      },
+      "suppliedRate": 0.3027,
+      "calculatedRate": 0.29411764705882354
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-07",
+      "budgetLine": "Facilitator orientation",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 17
+      },
+      "suppliedRate": 0.3273,
+      "calculatedRate": 0.33043478260869563
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-07",
+      "budgetLine": "Learning material kits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 18
+      },
+      "suppliedRate": 0.2988,
+      "calculatedRate": 0.3023255813953488
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-07",
+      "budgetLine": "Field mentoring visits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 19
+      },
+      "suppliedRate": 0.3212,
+      "calculatedRate": 0.3230769230769231
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-07",
+      "budgetLine": "Monitoring and reporting",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 20
+      },
+      "suppliedRate": 0.3169,
+      "calculatedRate": 0.32
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-07",
+      "budgetLine": "Program coordination",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 21
+      },
+      "suppliedRate": 0.3162,
+      "calculatedRate": 0.32558139534883723
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-07",
+      "budgetLine": "Facilitator orientation",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 32
+      },
+      "suppliedRate": 0.304,
+      "calculatedRate": 0.3069306930693069
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-07",
+      "budgetLine": "Learning material kits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 33
+      },
+      "suppliedRate": 0.3187,
+      "calculatedRate": 0.3157894736842105
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-07",
+      "budgetLine": "Field mentoring visits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 34
+      },
+      "suppliedRate": 0.2981,
+      "calculatedRate": 0.2982456140350877
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-07",
+      "budgetLine": "Monitoring and reporting",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 35
+      },
+      "suppliedRate": 0.3115,
+      "calculatedRate": 0.3181818181818182
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-07",
+      "budgetLine": "Program coordination",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 36
+      },
+      "suppliedRate": 0.3214,
+      "calculatedRate": 0.3157894736842105
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Facilitator orientation",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 7
+      },
+      "suppliedRate": 0.5837,
+      "calculatedRate": 0.5808823529411765
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Learning material kits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 8
+      },
+      "suppliedRate": 0.58,
+      "calculatedRate": 0.5784313725490197
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Field mentoring visits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 9
+      },
+      "suppliedRate": 0.566,
+      "calculatedRate": 0.5657894736842105
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Monitoring and reporting",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 10
+      },
+      "suppliedRate": 0.5813,
+      "calculatedRate": 0.5833333333333334
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Program coordination",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 11
+      },
+      "suppliedRate": 0.569,
+      "calculatedRate": 0.5686274509803921
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Facilitator orientation",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 22
+      },
+      "suppliedRate": 0.5932,
+      "calculatedRate": 0.591304347826087
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Learning material kits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 23
+      },
+      "suppliedRate": 0.5646,
+      "calculatedRate": 0.5697674418604651
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Field mentoring visits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 24
+      },
+      "suppliedRate": 0.6065,
+      "calculatedRate": 0.6
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Monitoring and reporting",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 25
+      },
+      "suppliedRate": 0.589,
+      "calculatedRate": 0.6
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Program coordination",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 26
+      },
+      "suppliedRate": 0.6009,
+      "calculatedRate": 0.6046511627906976
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Facilitator orientation",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 37
+      },
+      "suppliedRate": 0.565,
+      "calculatedRate": 0.5643564356435643
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Learning material kits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 38
+      },
+      "suppliedRate": 0.5906,
+      "calculatedRate": 0.5921052631578947
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Field mentoring visits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 39
+      },
+      "suppliedRate": 0.5643,
+      "calculatedRate": 0.5614035087719298
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Monitoring and reporting",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 40
+      },
+      "suppliedRate": 0.5749,
+      "calculatedRate": 0.5681818181818182
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Program coordination",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 41
+      },
+      "suppliedRate": 0.604,
+      "calculatedRate": 0.6052631578947368
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-09",
+      "budgetLine": "Facilitator orientation",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 12
+      },
+      "suppliedRate": 0.8125,
+      "calculatedRate": 0.8088235294117647
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-09",
+      "budgetLine": "Learning material kits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 13
+      },
+      "suppliedRate": 0.8037,
+      "calculatedRate": 0.803921568627451
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-09",
+      "budgetLine": "Field mentoring visits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 14
+      },
+      "suppliedRate": 0.7887,
+      "calculatedRate": 0.7894736842105263
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-09",
+      "budgetLine": "Monitoring and reporting",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 15
+      },
+      "suppliedRate": 0.8096,
+      "calculatedRate": 0.8
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-09",
+      "budgetLine": "Program coordination",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 16
+      },
+      "suppliedRate": 0.7944,
+      "calculatedRate": 0.803921568627451
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-09",
+      "budgetLine": "Facilitator orientation",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 27
+      },
+      "suppliedRate": 0.8053,
+      "calculatedRate": 0.808695652173913
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-09",
+      "budgetLine": "Learning material kits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 28
+      },
+      "suppliedRate": 0.7733,
+      "calculatedRate": 0.7790697674418605
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-09",
+      "budgetLine": "Field mentoring visits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 29
+      },
+      "suppliedRate": 0.8371,
+      "calculatedRate": 0.8307692307692308
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-09",
+      "budgetLine": "Monitoring and reporting",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 30
+      },
+      "suppliedRate": 0.8147,
+      "calculatedRate": 0.82
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-09",
+      "budgetLine": "Program coordination",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 31
+      },
+      "suppliedRate": 0.8264,
+      "calculatedRate": 0.8372093023255814
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-09",
+      "budgetLine": "Facilitator orientation",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 42
+      },
+      "suppliedRate": 0.7747,
+      "calculatedRate": 0.7722772277227723
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-09",
+      "budgetLine": "Learning material kits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 43
+      },
+      "suppliedRate": 0.8204,
+      "calculatedRate": 0.8157894736842105
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-09",
+      "budgetLine": "Field mentoring visits",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 44
+      },
+      "suppliedRate": 0.7914,
+      "calculatedRate": 0.7894736842105263
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-09",
+      "budgetLine": "Monitoring and reporting",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 45
+      },
+      "suppliedRate": 0.7883,
+      "calculatedRate": 0.7954545454545454
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-09",
+      "budgetLine": "Program coordination",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 46
+      },
+      "suppliedRate": 0.8143,
+      "calculatedRate": 0.8157894736842105
+    }
+  ],
+  "cumulativeDiscrepancies": [
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Monitoring and reporting",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 10
+      },
+      "storedUnits": 35,
+      "rolledUpUnits": 34
+    },
+    {
+      "grantId": "GRANT_BB_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Facilitator orientation",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 22
+      },
+      "storedUnits": 68,
+      "rolledUpUnits": 69
+    },
+    {
+      "grantId": "GRANT_CC_2025",
+      "reportingMonth": "2025-08",
+      "budgetLine": "Monitoring and reporting",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 40
+      },
+      "storedUnits": 25,
+      "rolledUpUnits": 26
+    },
+    {
+      "grantId": "GRANT_AA_2025",
+      "reportingMonth": "2025-09",
+      "budgetLine": "Program coordination",
+      "source": {
+        "file": "docs/03_Grant_Reporting_Evidence/csv/01_Grant_Profile_and_Finance.csv",
+        "row": 16
+      },
+      "storedUnits": 41,
+      "rolledUpUnits": 40
+    }
+  ]
+}
