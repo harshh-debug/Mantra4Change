@@ -2,6 +2,8 @@
 
 A Mantra4Change candidate project for monthly program reviews and grant reporting. All school responses, grant labels, finance units, narratives, images, and media records are synthetic assessment data.
 
+Live demo: https://mantra4change-pbl-mu.vercel.app/
+
 ## Setup and verification
 
 Use Node.js 24 LTS and npm. From the project root run:
